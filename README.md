@@ -107,7 +107,8 @@ No Terraform in Module 1: you only look. Terraform arrives in Module 2.
 8. **Save your work.** The agent commits and pushes to your repo, explaining each Git step.
 
 **Done means:** `CLAUDE.md`, `infra/INVENTORY.md` and the diagram are in your GitHub repo, every surprise has its
-proof, and nothing in AWS was changed.
+proof, and nothing in AWS was changed. (In Module 1 the guard keeps your agents read-only: it blocks any AWS command
+that changes something. It is switched off from Module 2, when changes start going through Terraform.)
 
 **Looking ahead:** in Module 2 everything, old server included, goes into your own Terraform.
 

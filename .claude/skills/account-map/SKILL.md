@@ -93,12 +93,15 @@ disk still costs money.
 
 Write the diagram as code in Mermaid, so GitHub shows it as a picture with no extra tools:
 
-- `infra/diagram/README.md` with a fenced ` ```mermaid ` block, `flowchart LR`.
-- Two colours: one class for "in the tool", one for "made by hand". Add a legend.
-- Show the path a customer takes: phone → CloudFront → pages / API → function → tables, plus the old server and what
-  it calls.
-- Optional, if the tool is available: export a PNG with `npx -y @mermaid-js/mermaid-cli -i in.mmd -o novapay.png`.
-  If it fails in this computer, the Mermaid block on GitHub is enough.
+- `infra/diagram/README.md` with a fenced ` ```mermaid ` block, `flowchart LR`, and under it one plain sentence per
+  service.
+- Two colours with a legend: **green** for "in the stack" (`classDef stack fill:#2e7d32,color:#fff`), **orange** for
+  "made by hand" (`classDef hand fill:#ef6c00,color:#fff`). One `subgraph` for each group.
+- Show the path a customer takes: phone → CloudFront → pages / API → function → tables, plus the old server, its
+  firewall and its disks.
+- Render the PNG for the evidence: copy the Mermaid text into `infra/diagram/novapay.mmd`, then
+  `npx -y @mermaid-js/mermaid-cli -i infra/diagram/novapay.mmd -o infra/diagram/novapay.png`.
+  If it cannot render on this computer, say so: the Mermaid block on GitHub is enough.
 
 ## 7. Write it down
 
